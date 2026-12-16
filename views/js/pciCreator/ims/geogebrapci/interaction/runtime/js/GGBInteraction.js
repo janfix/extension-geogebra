@@ -114,14 +114,9 @@ define([
              * @param {Object} interaction
              */
             destroy() {
-                if (typeof this.previewApplet !== 'undefined') {
-                    this.previewApplet.remove();
-                }
-
-                //window.ggbApplet.remove()
-
-                var $container = $(this.dom);
-                $container.off().empty();
+                this.previewApplet?.remove();
+                delete window.GGBApplet;
+                $(this.dom).off().empty();
             },
 
             /*********************************
